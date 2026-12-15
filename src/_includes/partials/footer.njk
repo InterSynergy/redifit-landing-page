@@ -23,6 +23,8 @@
                 <p class="footer-col__title">{% t 'common.footer.col_help' %}</p>
                 <a href="{% url 'faq' %}">{% t 'common.footer.links.faq' %}</a>
                 <a href="{% url 'contact' %}">{% t 'common.footer.links.contact' %}</a>
+                {# T105: strona usuwania konta (wymóg Google Play) — tylko w stopce, nie w menu górnym. #}
+                <a href="{% url 'deleteAccount' %}">{% t 'common.footer.links.delete_account' %}</a>
             </div>
             <div class="footer-col">
                 <p class="footer-col__title">{% t 'common.footer.col_info' %}</p>

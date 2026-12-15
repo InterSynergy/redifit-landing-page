@@ -1,0 +1,73 @@
+---
+pageKey: deleteAccount
+css: [delete-account]
+---
+{# T105: strona usuwania konta — wymóg Google Play (adres podawany w formularzu „Bezpieczeństwo danych”).
+   Link tylko w stopce (kolumna „Pomoc”), nie w menu górnym. Treść zgodna z ekranem „Usuń konto” w aplikacji
+   i z AccountDeletionService na serwerze (blokady, co usuwamy, co zostaje). #}
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <p class="page-hero__eyebrow">{% t "deleteAccount.hero.eyebrow" %}</p>
+            <h1>{% t "deleteAccount.hero.h1" %}</h1>
+            <p class="lead">{% t "deleteAccount.hero.lead" %}</p>
+        </div>
+    </section>
+
+    <section id="w-aplikacji" class="section">
+        <div class="container">
+            <div class="intro">
+                <h2 class="h2">{% t "deleteAccount.app.h2" %}</h2>
+                <p class="lead">{% t "deleteAccount.app.lead" %}</p>
+            </div>
+            <ol class="start-steps">
+                {%- for i in range(1, 5) %}
+                <li>
+                    <span class="start-steps__num" aria-hidden="true">{{ i }}</span>
+                    <p>{% t "deleteAccount.app.step_" + i %}</p>
+                </li>
+                {%- endfor %}
+            </ol>
+        </div>
+    </section>
+
+    <section id="dane" class="section section-alt">
+        <div class="container">
+            <div class="intro">
+                <h2 class="h2">{% t "deleteAccount.data.h2" %}</h2>
+            </div>
+            <div class="feature-grid">
+                {%- for key in ['removed', 'kept'] %}
+                <div class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true"></div>
+                    <h3>{% t "deleteAccount.data." + key + "_title" %}</h3>
+                    <p>{% t "deleteAccount.data." + key + "_text" %}</p>
+                </div>
+                {%- endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="blokady" class="section">
+        <div class="container delete-account-split">
+            <div class="step-section__copy">
+                <h2 class="h2">{% t "deleteAccount.blocked.h2" %}</h2>
+                <p class="lead">{% t "deleteAccount.blocked.lead" %}</p>
+                <ul class="step-list">
+                    {%- for i in range(1, 4) %}
+                    <li>{% t "deleteAccount.blocked.li_" + i %}</li>
+                    {%- endfor %}
+                </ul>
+            </div>
+            <div id="bez-aplikacji" class="contact-card delete-account-request">
+                <div class="contact-card__head">
+                    <h2>{% t "deleteAccount.request.title" %}</h2>
+                </div>
+                <p>{% t "deleteAccount.request.p" %}</p>
+                <p>{% t "deleteAccount.request.p_2" %}</p>
+                <a class="btn btn-primary delete-account-request__btn" href="mailto:{{ site.contact.email }}?subject={{ i18n[lang.code].deleteAccount.request.mail_subject | urlencode }}">{% t "deleteAccount.request.btn" %}</a>
+                <p class="step-note">{% t "deleteAccount.request.note" %}</p>
+            </div>
+        </div>
+    </section>
+</main>

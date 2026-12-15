@@ -1,0 +1,46 @@
+/* REDi FIT landing — strona „Usuwanie konta” (T105). Reszta wyglądu z komponentów w styles.css
+   (page-hero, start-steps, feature-card, step-list, contact-card). */
+
+#w-aplikacji .intro,
+#dane .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+#dane .feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.delete-account-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 56px;
+    align-items: start;
+}
+
+.delete-account-request {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .06);
+}
+
+.delete-account-request p {
+    font: 400 italic var(--fs-card-body)/1.6 var(--font-sans);
+    color: var(--color-gray);
+}
+
+.delete-account-request p strong {
+    color: var(--color-dark);
+}
+
+.delete-account-request__btn {
+    align-self: flex-start;
+    padding: 13px 28px;
+}
+
+@media (max-width: 560px) {
+    .delete-account-request__btn {
+        align-self: stretch;
+    }
+}

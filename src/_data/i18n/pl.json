@@ -8,7 +8,8 @@
     "contact": "kontakt",
     "terms": "terms",
     "privacy": "privacy",
-    "notfound": "404"
+    "notfound": "404",
+    "deleteAccount": "usun-konto"
   },
   "common": {
     "logo_label": "Redifit — strona główna",
@@ -35,7 +36,8 @@
         "contact": "Kontakt",
         "terms": "Regulamin",
         "privacy": "Polityka prywatności",
-        "cookies": "Ustawienia cookies"
+        "cookies": "Ustawienia cookies",
+        "delete_account": "Usuwanie konta"
       },
       "address": "REDi FIT sp. z o.o., ul. Kasprzaka 31/117, 01-234 Warszawa",
       "copyright": "© 2026 REDi FIT"
@@ -913,6 +915,47 @@
       "img_title": "[LINK: Google Play — placeholder]",
       "img_alt_2": "Pobierz z App Store",
       "img_title_2": "[LINK: App Store — placeholder]"
+    }
+  },
+  "deleteAccount": {
+    "meta": {
+      "title": "Usuwanie konta REDi FIT",
+      "description": "Jak usunąć konto w aplikacji REDi FIT, jakie dane usuwamy, a jakie zostają, i jak poprosić o usunięcie konta bez aplikacji."
+    },
+    "hero": {
+      "eyebrow": "Konto",
+      "h1": "Usuwanie konta REDi FIT",
+      "lead": "Konto możesz usunąć w każdej chwili – samodzielnie w aplikacji albo prosząc nas o to e-mailem. Usunięcia nie da się cofnąć."
+    },
+    "app": {
+      "h2": "Usuń konto w aplikacji",
+      "lead": "Najszybciej: konto zostaje usunięte od razu, a na Twój adres e-mail wyślemy potwierdzenie.",
+      "step_1": "Zaloguj się w aplikacji REDi FIT.",
+      "step_2": "Uczestnik: <strong>Profil → Moje konto → Usuń konto</strong>. Trener: <strong>Profil → Ustawienia → Usuń konto</strong>.",
+      "step_3": "Przeczytaj, co zostanie usunięte, podaj hasło i potwierdź przyciskiem <strong>USUŃ KONTO</strong>.",
+      "step_4": "Gotowe – aplikacja Cię wyloguje, a na adres e-mail konta przyjdzie potwierdzenie usunięcia."
+    },
+    "data": {
+      "h2": "Co usuwamy, a co zostaje",
+      "removed_title": "Usuwamy",
+      "removed_text": "Twoje dane osobowe (imię, nazwisko, e-mail, telefon, adres, data urodzenia), zdjęcia, zapisane karty płatnicze, ulubionych trenerów, zainteresowania i powiadomienia. Konto trenera: także profil i usługi – znikają z wyszukiwarki i mapy, a subskrypcja zostaje anulowana.",
+      "kept_title": "Zostaje",
+      "kept_text": "Historia rezerwacji i płatności – bez Twoich danych osobowych – bo wymagają jej przepisy podatkowe i rozliczenia z trenerami. Wystawione opinie zostają w formie zanonimizowanej, podpisane „Użytkownik usunięty”."
+    },
+    "blocked": {
+      "h2": "Kiedy konta nie można usunąć od razu",
+      "lead": "Aplikacja pokaże powód i podpowie, co zrobić. Konto usuniesz, gdy:",
+      "li_1": "odwołasz nadchodzące rezerwacje (jako uczestnik albo trener),",
+      "li_2": "zrezygnujesz z udziału w nadchodzących wydarzeniach i odwołasz wydarzenia, które organizujesz,",
+      "li_3": "trener: środki na koncie Stripe zostaną wypłacone – dzięki temu nie stracisz dostępu do swoich pieniędzy."
+    },
+    "request": {
+      "title": "Nie masz dostępu do aplikacji?",
+      "p": "Napisz do nas z adresu e-mail przypisanego do konta na <strong>{site:contact.email}</strong>, w temacie wpisz „Usunięcie konta”.",
+      "p_2": "Usuniemy konto według tych samych zasad co w aplikacji i potwierdzimy to e-mailem – najpóźniej w ciągu 30 dni, zwykle szybciej.",
+      "btn": "Napisz do nas",
+      "mail_subject": "Usunięcie konta",
+      "note": "Prośbę przyjmujemy tylko z adresu e-mail konta – to chroni przed usunięciem konta przez kogoś innego."
     }
   }
 }
