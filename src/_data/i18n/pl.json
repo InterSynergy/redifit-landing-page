@@ -356,7 +356,6 @@
     "popyt": {
       "eyebrow": "Kiedy kalendarz świeci pustkami",
       "h2": "Zapełniaj kalendarz. Zwiększaj przychody.",
-      "lead": "Wszystkie są w aplikacji i nie wymagają dodatkowej reklamy.",
       "happy_title": "Happy Hours",
       "happy_text": "Oferuj treningi w promocyjnych cenach w wybranych godzinach i zachęcaj klientów do rezerwacji wolnych terminów.",
       "group_title": "Wydarzenia grupowe",
@@ -447,9 +446,9 @@
       "offline_fee": "za darmo"
     },
     "pobierz": {
-      "h2": "Zacznij rozwijać swoją działalność z REDi FIT!",
-      "p": "Załóż konto trenera, uzupełnij profil i korzystaj z możliwości REDi FIT na początek całkowicie bezpłatnie!",
-      "try_free": "Wypróbuj za darmo"
+      "h2": "Rozwijaj swoją pasję do sportu z REDi FIT!",
+      "client": "<strong>Szukasz trenera?</strong> Znajdź trening dopasowany do swoich potrzeb i wygodnie rezerwuj terminy. Korzystaj z aplikacji całkowicie bezpłatnie!",
+      "trainer": "<strong>Jesteś trenerem?</strong> Pozyskuj nowych klientów, zarządzaj rezerwacjami i rozwijaj swoją działalność. Skorzystaj z bezpłatnego okresu próbnego!"
     }
   },
   "faq": {
@@ -938,9 +937,9 @@
     "data": {
       "h2": "Co usuwamy, a co zostaje",
       "removed_title": "Usuwamy",
-      "removed_text": "Twoje dane osobowe (imię, nazwisko, e-mail, telefon, adres, data urodzenia), zdjęcia, zapisane karty płatnicze, ulubionych trenerów, zainteresowania i powiadomienia. Konto trenera: także profil i usługi – znikają z wyszukiwarki i mapy, a subskrypcja zostaje anulowana.",
+      "removed_text": "Twój profil i dane widoczne w aplikacji, zdjęcia, zapisane karty płatnicze, ulubionych trenerów, zainteresowania i powiadomienia. Konto trenera: także profil i usługi – znikają z wyszukiwarki i mapy, a subskrypcja zostaje anulowana.",
       "kept_title": "Zostaje",
-      "kept_text": "Historia rezerwacji i płatności – bez Twoich danych osobowych – bo wymagają jej przepisy podatkowe i rozliczenia z trenerami. Wystawione opinie zostają w formie zanonimizowanej, podpisane „Użytkownik usunięty”."
+      "kept_text": "Tylko to, czego wymagają przepisy, z ograniczonym dostępem, i tylko przez określony czas:<br>• historia płatności – 5 lat od końca roku podatkowego (obowiązki podatkowe i księgowe),<br>• historia rezerwacji i zgód oraz podstawowe dane kontaktowe – 6 lat od usunięcia konta (ochrona przed roszczeniami, rozliczalność zgód),<br>• konto trenera – dane rozliczeniowe przez 5 lat od końca roku ostatniej płatności (przepisy DAC7),<br>• skrót (hash) adresu e-mail i numeru telefonu – 6 lat (ochrona przed nadużyciami).<br>Wystawione opinie zostają w formie zanonimizowanej, jako „Użytkownik usunięty”. Po tych terminach dane usuwamy automatycznie."
     },
     "blocked": {
       "h2": "Kiedy konta nie można usunąć od razu",
