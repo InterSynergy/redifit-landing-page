@@ -478,6 +478,10 @@
               "q": "Do I need an account to book a session?",
               "a": "Yes. To book a session, download the REDi FIT app and register as a client. That way you can easily keep track of your bookings and event registrations."
             },
+            "q_age": {
+              "q": "Do I have to be an adult to use REDi FIT?",
+              "a": "Yes. REDi FIT is for people aged 18 or over. You enter your date of birth when you sign up."
+            },
             "q3": {
               "q": "Can I use REDi FIT in different cities?",
               "a": "Yes. You can search for trainers in any location, wherever you happen to be. What's available depends on the trainers in each city."
@@ -489,6 +493,10 @@
             "q5": {
               "q": "Which phones does REDi FIT work on?",
               "a": "REDi FIT is a mobile app for Android and iOS devices. You can download it from Google Play or the App Store."
+            },
+            "q_delete": {
+              "q": "How do I delete my account?",
+              "a": "In the app, go to <strong>Profile → My account → Delete account</strong>, enter your password and confirm. Your account is deleted right away and a confirmation is sent to your e-mail address. Deletion cannot be undone.\n\nIf you have upcoming bookings or event sign-ups, cancel them first. Some data is kept for the period required by law. For details – and how to delete your account without the app – see the <a href=\"{url:deleteAccount}\">Delete account</a> page."
             }
           }
         },
@@ -583,6 +591,10 @@
               "q": "How do I create a trainer account on REDi FIT?",
               "a": "Download the REDi FIT app from the App Store or Google Play and choose to register as a trainer. Then complete your profile, add the services you offer, set prices and availability, and set up your account to accept online payments."
             },
+            "q_age": {
+              "q": "Does a trainer have to be an adult?",
+              "a": "Yes. Like a customer account, a trainer account can be created by a person aged 18 or over. You enter your date of birth when you sign up."
+            },
             "q4": {
               "q": "Do I need to run a registered business to use REDi FIT?",
               "a": "Not necessarily. We recommend checking with an accountant or tax adviser whether you need to register a business in your situation."
@@ -590,6 +602,10 @@
             "q5": {
               "q": "How do I pay for the REDi FIT subscription?",
               "a": "The subscription renews automatically. Just link a payment card to your account and the fee will be charged every month – no manual transfers needed."
+            },
+            "q_delete": {
+              "q": "How do I delete my trainer account?",
+              "a": "In the app, go to <strong>Profile → Settings → Delete account</strong>, enter your password and confirm. Before that, cancel your upcoming bookings and the events you organise, and wait until your Stripe funds are paid out – the app shows what is left to do.\n\nOnce the account is deleted, your profile and services disappear from search right away and your subscription is cancelled. Billing data is kept for the period required by law (incl. DAC7). See the <a href=\"{url:deleteAccount}\">Delete account</a> page for details."
             }
           }
         },
@@ -692,7 +708,7 @@
             },
             "q27": {
               "q": "Does REDi FIT charge a commission on bookings?",
-              "a": "REDi FIT doesn't charge a commission on session bookings. As a trainer, you pay a fixed subscription at the current rates, whether you have 5 or 20 clients.\n\nOnline payments are subject only to a transaction processing fee, as per the current price list."
+              "a": "REDi FIT doesn't charge a commission on session bookings. As a trainer, you pay a fixed subscription at the current rates, whether you have 5 or 20 clients.\n\nOnline payments are subject only to a transaction processing fee, as per the current price list.\n\nWe do not charge any commission on cash payments."
             }
           }
         },
@@ -766,7 +782,13 @@
       "submit": "Send message →",
       "success_title": "Thank you",
       "success_text": "Your message has been sent. We will reply to the email address you gave.",
-      "success_again": "Send another message"
+      "success_again": "Send another message",
+      "sending": "Sending…",
+      "error_generic": "We couldn't send your message. Please try again in a moment or email us at {site:contact.email}.",
+      "error_limit": "Too many messages sent. Please try again in a few minutes.",
+      "error_invalid": "Please check the details in the form and try again.",
+      "error_unavailable": "The form is temporarily unavailable. Please email us at {site:contact.email}.",
+      "recaptcha_notice": "This form is protected by reCAPTCHA. The Google <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and <a href=\"https://policies.google.com/terms\" target=\"_blank\" rel=\"noopener\">Terms of Service</a> apply."
     },
     "info": {
       "title": "Contact details",
@@ -936,10 +958,20 @@
     },
     "data": {
       "h2": "What we delete and what we keep",
-      "removed_title": "We delete",
-      "removed_text": "Your profile and the data shown in the app, photos, saved payment cards, favourite trainers, interests and notifications. Trainer account: also the profile and services – they disappear from search and the map, and the subscription is cancelled.",
-      "kept_title": "We keep",
-      "kept_text": "Only what the law requires, with restricted access and only for a set time:<br>• payment history – 5 years from the end of the tax year (tax and accounting obligations),<br>• booking and consent history and basic contact details – 6 years from account deletion (protection against claims, accountability for consents),<br>• trainer account – billing data for 5 years from the end of the year of the last payment (DAC7 rules),<br>• a hash of your e-mail address and phone number – 6 years (fraud protection).<br>Reviews you posted stay anonymised, signed “Deleted user”. After these periods the data is deleted automatically."
+      "removed_title": "Deleted right away",
+      "removed_li_1": "Your profile and account data – first and last name, e-mail, phone, address, date of birth, gender and photo. They are no longer shown or used in REDi FIT.",
+      "removed_li_2": "Photos, favourite trainers, interests and notifications.",
+      "removed_li_3": "Saved payment cards – we also detach them in Stripe.",
+      "removed_li_4": "Newsletter subscription and push notifications.",
+      "removed_li_5": "Login – a deleted account cannot be logged into, and you can create a new account with the same e-mail address right away.",
+      "removed_li_6": "Trainer account: the profile and services disappear from search and the map, the subscription is cancelled right away, and the Stripe account is disconnected from REDi FIT (it stays your own Stripe account).",
+      "kept_title": "Kept – only what the law requires",
+      "kept_li_1": "Payment history and invoices – 5 years from the end of the year in which the tax payment deadline passed (tax and accounting obligations).",
+      "kept_li_2": "Booking and consent history and basic account data (first and last name, e-mail, phone, address, date of birth) – 6 years from account deletion (protection against claims, proof of consent).",
+      "kept_li_3": "Trainer account: billing data (incl. name, address, Stripe account ID) – 5 years from the end of the year in which you received your last payment (DAC7 rules), if that is longer than 6 years.",
+      "kept_li_4": "A hash of your e-mail address and phone number – 6 years (fraud protection, e.g. against a repeated free trial). The address and number cannot be read from the hash.",
+      "kept_li_5": "Reviews you posted – without your data, signed “Deleted user”. If the content of a review identifies you, write to us and we will remove it.",
+      "kept_note": "Account data kept after deletion is encrypted and accessed only when justified (claims, inspections). Once these periods end, we delete it automatically. Payment data is also processed by Stripe under its own policies and the law."
     },
     "blocked": {
       "h2": "When your account cannot be deleted right away",

@@ -35,8 +35,14 @@ css: [trainers]
                 </div>
                 {% endif %}
             </div>
-            <div class="hero__media">
-                {# #31: screen kalendarza trenera z listą treningów na wybrany dzień #}
+            <div class="hero__media hero__media--duo">
+                {# #31: dwa screeny aplikacji — z tyłu profil trenera (T2), z przodu kalendarz (T1).
+                   Zdjęcie trenera z klientem z hero zdjęte 17.12 (jak na stronie głównej: w hero tylko aplikacja). #}
+                <figure class="phone phone--sm phone--back">
+                    <div class="phone__screen phone__screen--shot">
+                        <img src="{% asset "assets/screens/T2_" + lang.code + ".webp" %}" alt="{% ta "trainers.profil.screen_caption" %}" width="720" height="1473" fetchpriority="high" decoding="async">
+                    </div>
+                </figure>
                 <figure class="phone phone--tilt-r">
                     <div class="phone__screen phone__screen--shot">
                         <img src="{% asset "assets/screens/T1_" + lang.code + ".webp" %}" alt="{% ta "trainers.hero.screen_caption" %}" width="720" height="1473" fetchpriority="high" decoding="async">
@@ -114,7 +120,6 @@ css: [trainers]
             <div class="step-section__copy">
                 <p class="eyebrow">{% t "trainers.popyt.eyebrow" %}</p>
                 <h2 class="h2">{% t "trainers.popyt.h2" %}</h2>
-                <p class="lead">{% t "trainers.popyt.lead" %}</p>
                 <div class="feature-grid feature-grid--2">
                     {%- for key in ['happy', 'group', 'sms', 'rebook'] %}
                     <div class="feature-card">
@@ -205,8 +210,9 @@ css: [trainers]
     </section>
 
     {# #40 #}
-    <section id="pobierz" class="cta-banner">
+    <section id="pobierz" class="cta-banner cta-banner--photo">
         <div class="container">
+            <img class="cta-banner__photo" src="{% asset "assets/photos/cta-trainers.webp" %}" alt="" width="640" height="800" loading="lazy" decoding="async">
             <h2>{% t "trainers.pobierz.h2" %}</h2>
             <p>{% t "trainers.pobierz.p" %}</p>
             <span class="btn btn-lg btn-on-red">{% t "trainers.pobierz.try_free" %}</span>

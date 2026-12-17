@@ -26,8 +26,14 @@ css: [home]
                 </div>
                 <a href="{% url "trainers" %}" class="hero__switch-link">{% t "home.hero.switch_link" %}</a>
             </div>
-            <div class="hero__media">
-                {# #3: screen H1 — ekran główny aplikacji (wyszukiwarka + kategorie) #}
+            <div class="hero__media hero__media--duo">
+                {# #3: dwa screeny aplikacji — z tyłu wyszukiwarka na mapie (F2), z przodu ekran główny (H1).
+                   Zdjęcie sportowe z hero zdjęte 17.12 (decyzja: w hero tylko aplikacja). #}
+                <figure class="phone phone--sm phone--back">
+                    <div class="phone__screen phone__screen--shot">
+                        <img src="{% asset "assets/screens/F2_" + lang.code + ".webp" %}" alt="{% ta "find.znajdz.screen_2" %}" width="720" height="1473" fetchpriority="high" decoding="async">
+                    </div>
+                </figure>
                 <figure class="phone phone--tilt-l">
                     <div class="phone__screen phone__screen--shot">
                         <img src="{% asset "assets/screens/H1_" + lang.code + ".webp" %}" alt="{% ta "home.hero.screen_caption" %}" width="720" height="1473" fetchpriority="high" decoding="async">
@@ -131,8 +137,11 @@ css: [home]
                 <h2 class="h2">{% t "home.gdzie.h2" %}</h2>
                 <p class="lead">{% t "home.gdzie.lead" %}</p>
             </div>
+            {#- #61: zdjęcia — studio, trening w domu, plener #}
+            {%- set gdziePhotos = { onsite: 'gdzie-studio', mobile: 'gdzie-dom', nearby: 'gdzie-plener' } %}
             {%- for key in ['onsite', 'mobile', 'nearby'] %}
-            <div class="feature-card">
+            <div class="feature-card feature-card--photo">
+                <img class="feature-card__photo" src="{% asset "assets/photos/" + gdziePhotos[key] + ".webp" %}" alt="" width="900" height="600" loading="lazy" decoding="async">
                 <p class="kicker">{% t "home.gdzie." + key + "_kicker" %}</p>
                 <h3>{% t "home.gdzie." + key + "_title" %}</h3>
                 <p>{% t "home.gdzie." + key + "_text" %}</p>
@@ -237,8 +246,9 @@ css: [home]
     </section>
 
     {# #26 #}
-    <section id="pobierz" class="cta-banner">
+    <section id="pobierz" class="cta-banner cta-banner--photo">
         <div class="container">
+            <img class="cta-banner__photo" src="{% asset "assets/photos/cta-home.webp" %}" alt="" width="640" height="800" loading="lazy" decoding="async">
             <h2>{% t "home.pobierz.h2" %}</h2>
             <p>{% t "home.pobierz.p" %}</p>
             <div class="hero__cta-row">

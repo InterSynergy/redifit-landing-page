@@ -478,6 +478,10 @@
               "q": "Czy muszę założyć konto, aby zarezerwować trening?",
               "a": "Tak. Aby zarezerwować trening, pobierz aplikację REDi FIT i zarejestruj się jako klient. Dzięki temu możesz wygodnie przeglądać swoje rezerwacje i zapisy na wydarzenia."
             },
+            "q_age": {
+              "q": "Czy muszę być pełnoletni, aby korzystać z REDi FIT?",
+              "a": "Tak. Z REDi FIT mogą korzystać osoby, które ukończyły 18 lat. Przy rejestracji podajesz datę urodzenia."
+            },
             "q3": {
               "q": "Czy mogę korzystać z REDi FIT w różnych miastach?",
               "a": "Tak. Możesz wyszukiwać trenerów według wybranej lokalizacji, niezależnie od miejsca, w którym aktualnie przebywasz. Dostępność usług zależy od ofert trenerów w danym mieście."
@@ -489,6 +493,10 @@
             "q5": {
               "q": "Na jakich telefonach działa REDi FIT?",
               "a": "REDi FIT to aplikacja mobilna dostępna na urządzenia z systemami Android i iOS. Możesz pobrać ją z Google Play lub App Store."
+            },
+            "q_delete": {
+              "q": "Jak usunąć konto?",
+              "a": "W aplikacji wybierz <strong>Profil → Moje konto → Usuń konto</strong>, podaj hasło i potwierdź. Konto zostanie usunięte od razu, a na adres e-mail przyjdzie potwierdzenie. Usunięcia nie da się cofnąć.\n\nJeśli masz nadchodzące rezerwacje lub zapisy na wydarzenia, najpierw je odwołaj. Część danych przechowujemy jeszcze przez czas wymagany przepisami. Szczegóły – oraz sposób usunięcia konta bez aplikacji – znajdziesz na stronie <a href=\"{url:deleteAccount}\">Usuwanie konta</a>."
             }
           }
         },
@@ -583,6 +591,10 @@
               "q": "Jak założyć konto trenera w REDi FIT?",
               "a": "Pobierz aplikację REDi FIT z App Store lub Google Play i wybierz rejestrację jako trener. Następnie uzupełnij swój profil, dodaj oferowane usługi, ustal ceny i dostępność oraz skonfiguruj konto do przyjmowania płatności online."
             },
+            "q_age": {
+              "q": "Czy trener musi być pełnoletni?",
+              "a": "Tak. Konto trenera, tak jak konto klienta, może założyć osoba, która ukończyła 18 lat. Przy rejestracji podajesz datę urodzenia."
+            },
             "q4": {
               "q": "Czy muszę prowadzić działalność gospodarczą, aby korzystać z REDi FIT?",
               "a": "Nie zawsze jest to konieczne. Warto skonsultować się z księgową lub doradcą podatkowym, aby ustalić, czy w Twoim przypadku istnieje obowiązek prowadzenia działalności gospodarczej."
@@ -590,6 +602,10 @@
             "q5": {
               "q": "Jak opłacać abonament w REDi FIT?",
               "a": "Abonament działa w formie subskrypcji. Wystarczy podpiąć kartę płatniczą do konta, a opłata będzie pobierana automatycznie co miesiąc, bez konieczności wykonywania przelewów."
+            },
+            "q_delete": {
+              "q": "Jak usunąć konto trenera?",
+              "a": "W aplikacji wybierz <strong>Profil → Ustawienia → Usuń konto</strong>, podaj hasło i potwierdź. Wcześniej odwołaj nadchodzące rezerwacje i organizowane wydarzenia oraz poczekaj na wypłatę środków ze Stripe – aplikacja pokaże, co jeszcze trzeba zrobić.\n\nPo usunięciu konta Twój profil i usługi od razu znikają z wyszukiwarki, a subskrypcja zostaje anulowana. Dane rozliczeniowe przechowujemy przez czas wymagany przepisami (m.in. DAC7). Szczegóły znajdziesz na stronie <a href=\"{url:deleteAccount}\">Usuwanie konta</a>."
             }
           }
         },
@@ -692,7 +708,7 @@
             },
             "q27": {
               "q": "Czy REDi FIT pobiera prowizję od rezerwacji?",
-              "a": "REDi FIT nie pobiera prowizji od rezerwacji treningów. Jako trener płacisz stały abonament, zgodnie z aktualnym cennikiem, niezależnie od tego, czy masz 5, czy 20 klientów.\n\nW przypadku płatności online obowiązuje jedynie prowizja za obsługę transakcji, naliczana zgodnie z aktualnym cennikiem."
+              "a": "REDi FIT nie pobiera prowizji od rezerwacji treningów. Jako trener płacisz stały abonament, zgodnie z aktualnym cennikiem, niezależnie od tego, czy masz 5, czy 20 klientów.\n\nW przypadku płatności online obowiązuje jedynie prowizja za obsługę transakcji, naliczana zgodnie z aktualnym cennikiem.\n\nOd płatności gotówką nie pobieramy żadnej prowizji."
             }
           }
         },
@@ -766,7 +782,13 @@
       "submit": "Wyślij wiadomość →",
       "success_title": "Dziękujemy",
       "success_text": "Twoja wiadomość została wysłana. Odpowiemy na podany adres e-mail.",
-      "success_again": "Wyślij kolejną wiadomość"
+      "success_again": "Wyślij kolejną wiadomość",
+      "sending": "Wysyłanie…",
+      "error_generic": "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę albo napisz do nas na {site:contact.email}.",
+      "error_limit": "Wysłano zbyt wiele wiadomości. Spróbuj ponownie za kilka minut.",
+      "error_invalid": "Sprawdź poprawność danych w formularzu i spróbuj ponownie.",
+      "error_unavailable": "Formularz jest chwilowo niedostępny. Napisz do nas na {site:contact.email}.",
+      "recaptcha_notice": "Formularz jest chroniony przez reCAPTCHA. Obowiązują <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Polityka prywatności</a> i <a href=\"https://policies.google.com/terms\" target=\"_blank\" rel=\"noopener\">Warunki korzystania z usług</a> Google."
     },
     "info": {
       "title": "Dane kontaktowe",
@@ -936,10 +958,20 @@
     },
     "data": {
       "h2": "Co usuwamy, a co zostaje",
-      "removed_title": "Usuwamy",
-      "removed_text": "Twój profil i dane widoczne w aplikacji, zdjęcia, zapisane karty płatnicze, ulubionych trenerów, zainteresowania i powiadomienia. Konto trenera: także profil i usługi – znikają z wyszukiwarki i mapy, a subskrypcja zostaje anulowana.",
-      "kept_title": "Zostaje",
-      "kept_text": "Tylko to, czego wymagają przepisy, z ograniczonym dostępem, i tylko przez określony czas:<br>• historia płatności – 5 lat od końca roku podatkowego (obowiązki podatkowe i księgowe),<br>• historia rezerwacji i zgód oraz podstawowe dane kontaktowe – 6 lat od usunięcia konta (ochrona przed roszczeniami, rozliczalność zgód),<br>• konto trenera – dane rozliczeniowe przez 5 lat od końca roku ostatniej płatności (przepisy DAC7),<br>• skrót (hash) adresu e-mail i numeru telefonu – 6 lat (ochrona przed nadużyciami).<br>Wystawione opinie zostają w formie zanonimizowanej, jako „Użytkownik usunięty”. Po tych terminach dane usuwamy automatycznie."
+      "removed_title": "Usuwamy od razu",
+      "removed_li_1": "Profil i dane konta – imię, nazwisko, e-mail, telefon, adres, datę urodzenia, płeć i zdjęcie. Przestają być widoczne i używane w REDi FIT.",
+      "removed_li_2": "Zdjęcia, ulubionych trenerów, zainteresowania i powiadomienia.",
+      "removed_li_3": "Zapisane karty płatnicze – odpinamy je także w Stripe.",
+      "removed_li_4": "Zapis do newslettera i powiadomienia push.",
+      "removed_li_5": "Logowanie – na usunięte konto nie można się zalogować, a z tego samego adresu e-mail możesz od razu założyć nowe konto.",
+      "removed_li_6": "Konto trenera: profil i usługi znikają z wyszukiwarki i mapy, subskrypcja jest anulowana od razu, a konto Stripe przestaje być połączone z REDi FIT (zostaje Twoim kontem w Stripe).",
+      "kept_title": "Zostaje – tylko to, czego wymagają przepisy",
+      "kept_li_1": "Historia płatności i faktury – 5 lat od końca roku, w którym upłynął termin zapłaty podatku (obowiązki podatkowe i księgowe).",
+      "kept_li_2": "Historia rezerwacji i zgód oraz podstawowe dane konta (imię, nazwisko, e-mail, telefon, adres, data urodzenia) – 6 lat od usunięcia konta (ochrona przed roszczeniami, potwierdzenie zgód).",
+      "kept_li_3": "Konto trenera: dane rozliczeniowe (m.in. imię i nazwisko, adres, identyfikator konta Stripe) – 5 lat od końca roku, w którym otrzymałeś ostatnią płatność (przepisy DAC7), jeśli to dłużej niż 6 lat.",
+      "kept_li_4": "Skrót (hash) adresu e-mail i numeru telefonu – 6 lat (ochrona przed nadużyciami, np. ponownym okresem próbnym). Ze skrótu nie da się odczytać adresu ani numeru.",
+      "kept_li_5": "Wystawione opinie – bez Twoich danych, podpisane „Użytkownik usunięty”. Jeśli treść opinii pozwala Cię zidentyfikować, napisz do nas – usuniemy ją.",
+      "kept_note": "Dane konta przechowywane po jego usunięciu są zaszyfrowane i dostępne tylko w uzasadnionych przypadkach (roszczenia, kontrole). Po upływie tych terminów usuwamy je automatycznie. Dane płatności przetwarza także Stripe – według własnych zasad i przepisów."
     },
     "blocked": {
       "h2": "Kiedy konta nie można usunąć od razu",

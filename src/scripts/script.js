@@ -1,4 +1,4 @@
-// Redifit landing — shared behaviour: cookie banner + mock contact forms.
+// Redifit landing — shared behaviour: cookie banner + contact form.
 // Both are placeholders: nothing is sent to a backend (see the "MOCK" tags in the copy).
 (function () {
     var banner = document.querySelector('[data-cookie-banner]');
@@ -29,36 +29,106 @@
         });
     }
 
-    document.querySelectorAll('[data-mock-form]').forEach(function (form) {
-        var successEl = document.getElementById(form.dataset.mockForm + '-success');
+    // Formularz kontaktowy (L1/#59): walidacja w przeglądarce, potem POST do API aplikacji
+    // (backend: POST /api/form/contact) z tokenem reCAPTCHA v3. Ustawienia: site.json → contactForm.
+    // Skrypt Google ładuje się dopiero, gdy ktoś zacznie wypełniać formularz.
+    function loadRecaptcha(siteKey) {
+        if (window.__recaptchaLoading) return window.__recaptchaLoading;
+        window.__recaptchaLoading = new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey);
+            s.async = true;
+            s.onload = function () { window.grecaptcha.ready(resolve); };
+            s.onerror = function () { window.__recaptchaLoading = null; reject(new Error('recaptcha')); };
+            document.head.appendChild(s);
+        });
+        return window.__recaptchaLoading;
+    }
+
+    function validate(form) {
+        var valid = true;
+        form.querySelectorAll('[required]').forEach(function (field) {
+            if (field.type === 'checkbox') return;
+            var errorEl = document.getElementById(field.id + '-error');
+            var empty = !field.value.trim();
+            var badEmail = field.type === 'email' && field.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value.trim());
+            if (errorEl) errorEl.hidden = !(empty || badEmail);
+            if (empty || badEmail) valid = false;
+        });
+        var consentOk = true;
+        form.querySelectorAll('[data-consent]').forEach(function (box) {
+            if (!box.checked) consentOk = false;
+        });
+        var consentError = form.querySelector('[data-consent-error]');
+        if (consentError) consentError.hidden = consentOk;
+        return valid && consentOk;
+    }
+
+    document.querySelectorAll('[data-contact-form]').forEach(function (form) {
+        var successEl = document.getElementById(form.dataset.contactForm + '-success');
+        var statusEl = form.querySelector('[data-form-status]');
+        var submitBtn = form.querySelector('[type="submit"]');
+        var endpoint = form.dataset.endpoint;
+        var siteKey = form.dataset.sitekey;
+
+        function showStatus(kind) {
+            statusEl.textContent = statusEl.dataset['msg' + kind.charAt(0).toUpperCase() + kind.slice(1)];
+            statusEl.hidden = false;
+        }
+
+        if (endpoint && siteKey) {
+            form.addEventListener('focusin', function () { loadRecaptcha(siteKey).catch(function () {}); }, { once: true });
+        }
+
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            var valid = true;
-            form.querySelectorAll('[required]').forEach(function (field) {
-                var errorEl = document.getElementById(field.id + '-error');
-                var empty = !field.value.trim();
-                var badEmail = field.type === 'email' && field.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value.trim());
-                if (errorEl) errorEl.hidden = !(empty || badEmail);
-                if (empty || badEmail) valid = false;
-            });
-            var consentBoxes = form.querySelectorAll('[data-consent]');
-            var consentError = form.querySelector('[data-consent-error]');
-            var consentOk = true;
-            consentBoxes.forEach(function (box) {
-                if (!box.checked) consentOk = false;
-            });
-            if (consentError) consentError.hidden = consentOk;
-            if (!consentOk) valid = false;
-            if (!valid) return;
-            form.hidden = true;
-            if (successEl) successEl.hidden = false;
+            statusEl.hidden = true;
+            if (!validate(form)) return;
+            if (!endpoint || !siteKey) { showStatus('unavailable'); return; }
+
+            var label = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.textContent = submitBtn.dataset.labelSending;
+            function done() { submitBtn.disabled = false; submitBtn.innerHTML = label; }
+
+            loadRecaptcha(siteKey)
+                .then(function () { return window.grecaptcha.execute(siteKey, { action: 'contact' }); })
+                .then(function (token) {
+                    var f = form.elements;
+                    return fetch(endpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            fullName: f.name.value.trim(),
+                            email: f.email.value.trim(),
+                            role: f.role.value || null,
+                            subject: f.subject.value.trim(),
+                            message: f.message.value.trim(),
+                            recaptchaToken: token
+                        })
+                    });
+                })
+                .then(function (res) {
+                    done();
+                    if (res.ok) {
+                        form.hidden = true;
+                        if (successEl) successEl.hidden = false;
+                    } else if (res.status === 429) {
+                        showStatus('limit');
+                    } else if (res.status === 422 || res.status === 400) {
+                        showStatus('invalid');
+                    } else {
+                        showStatus('error');
+                    }
+                })
+                .catch(function () { done(); showStatus('error'); });
         });
     });
 
-    document.querySelectorAll('[data-mock-form-reset]').forEach(function (btn) {
+    document.querySelectorAll('[data-form-reset]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-            var success = btn.closest('[data-mock-form-success]');
-            var form = document.getElementById(success.dataset.mockFormSuccess);
+            var success = btn.closest('[data-form-success]');
+            var form = document.getElementById(success.dataset.formSuccess);
             if (form) {
                 form.reset();
                 form.hidden = false;

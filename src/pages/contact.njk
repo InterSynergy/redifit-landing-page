@@ -33,12 +33,13 @@ css: [contact]
                         <p class="contact-card__sub">{% t "contact.form.sub" %}</p>
                     </div>
                 </div>
-                <div class="form-success" id="k-success" data-mock-form-success="k" hidden role="status">
+                <div class="form-success" id="k-success" data-form-success="k" hidden role="status">
                     <p>{% t "contact.form.success_title" %}</p>
                     <p>{% t "contact.form.success_text" %}</p>
-                    <button type="button" class="btn btn-outline" data-mock-form-reset>{% t "contact.form.success_again" %}</button>
+                    <button type="button" class="btn btn-outline" data-form-reset>{% t "contact.form.success_again" %}</button>
                 </div>
-                <form id="k" data-mock-form="k" novalidate>
+                {# L1/#59: wysyłka przez API aplikacji (backend POST /api/form/contact, reCAPTCHA v3) — ustawienia w site.json → contactForm #}
+                <form id="k" data-contact-form="k" data-endpoint="{{ site.contactForm.endpoint }}" data-sitekey="{{ site.contactForm.recaptchaSiteKey }}" data-lang="{{ lang.code }}" novalidate>
                     <div class="form-row">
                         <div class="form-field">
                             <label for="k-name">{% t "contact.form.name" %} <span class="req" aria-hidden="true">*</span></label>
@@ -55,15 +56,15 @@ css: [contact]
                         <label for="k-role">{% t "contact.form.role" %} <span class="req" aria-hidden="true">*</span></label>
                         <select id="k-role" name="role" required>
                             <option value="" selected disabled>{% t "contact.form.role_ph" %}</option>
-                            <option value="klient">{% t "contact.form.role_client" %}</option>
-                            <option value="trener">{% t "contact.form.role_trainer" %}</option>
-                            <option value="inne">{% t "contact.form.role_other" %}</option>
+                            <option value="client">{% t "contact.form.role_client" %}</option>
+                            <option value="trainer">{% t "contact.form.role_trainer" %}</option>
+                            <option value="other">{% t "contact.form.role_other" %}</option>
                         </select>
                         <p class="form-field__error" id="k-role-error" hidden>{% t "contact.form.required" %}</p>
                     </div>
                     <div class="form-field">
                         <label for="k-subject">{% t "contact.form.subject" %} <span class="req" aria-hidden="true">*</span></label>
-                        <input id="k-subject" name="subject" type="text" required placeholder="{% ta 'contact.form.subject_ph' %}"/>
+                        <input id="k-subject" name="subject" type="text" required maxlength="150" placeholder="{% ta 'contact.form.subject_ph' %}"/>
                         <p class="form-field__error" id="k-subject-error" hidden>{% t "contact.form.required" %}</p>
                     </div>
                     <div class="form-field">
@@ -78,7 +79,13 @@ css: [contact]
                         </label>
                         <p class="form-field__error" data-consent-error hidden>{% t "contact.form.consent_error" %}</p>
                     </div>
-                    <button type="submit" class="btn btn-primary contact-card__submit">{% t "contact.form.submit" %}</button>
+                    <p class="form-status" data-form-status role="alert" hidden
+                       data-msg-error="{% ta 'contact.form.error_generic' %}"
+                       data-msg-limit="{% ta 'contact.form.error_limit' %}"
+                       data-msg-invalid="{% ta 'contact.form.error_invalid' %}"
+                       data-msg-unavailable="{% ta 'contact.form.error_unavailable' %}"></p>
+                    <button type="submit" class="btn btn-primary contact-card__submit" data-label-sending="{% ta 'contact.form.sending' %}">{% t "contact.form.submit" %}</button>
+                    <p class="form-note">{% t "contact.form.recaptcha_notice" %}</p>
                 </form>
             </div>
 
@@ -118,8 +125,9 @@ css: [contact]
         </div>
     </section>
 
-    <section id="pobierz" class="cta-banner">
+    <section id="pobierz" class="cta-banner cta-banner--photo">
         <div class="container">
+            <img class="cta-banner__photo" src="{% asset "assets/photos/cta-contact.webp" %}" alt="" width="640" height="800" loading="lazy" decoding="async">
             <h2>{% t "contact.pobierz.h2" %}</h2>
             <p>{% t "contact.pobierz.p" %}</p>
             <div class="hero__cta-row">

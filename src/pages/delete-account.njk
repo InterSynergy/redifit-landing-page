@@ -37,14 +37,26 @@ css: [delete-account]
                 <h2 class="h2">{% t "deleteAccount.data.h2" %}</h2>
             </div>
             <div class="feature-grid">
-                {%- for key in ['removed', 'kept'] %}
                 <div class="feature-card">
                     <div class="feature-card__icon" aria-hidden="true"></div>
-                    <h3>{% t "deleteAccount.data." + key + "_title" %}</h3>
-                    <p>{% t "deleteAccount.data." + key + "_text" %}</p>
+                    <h3>{% t "deleteAccount.data.removed_title" %}</h3>
+                    <ul class="step-list">
+                        {%- for i in range(1, 7) %}
+                        <li>{% t "deleteAccount.data.removed_li_" + i %}</li>
+                        {%- endfor %}
+                    </ul>
                 </div>
-                {%- endfor %}
+                <div class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true"></div>
+                    <h3>{% t "deleteAccount.data.kept_title" %}</h3>
+                    <ul class="step-list">
+                        {%- for i in range(1, 6) %}
+                        <li>{% t "deleteAccount.data.kept_li_" + i %}</li>
+                        {%- endfor %}
+                    </ul>
+                </div>
             </div>
+            <p class="step-note delete-account-note">{% t "deleteAccount.data.kept_note" %}</p>
         </div>
     </section>
 

@@ -68,12 +68,13 @@ css: [pricing]
         </div>
     </section>
 
-    {# #57 #}
-    <section id="pobierz" class="cta-banner">
+    {# #57, zmienione wg #63: sekcja dla trenujących i trenerów, bez przycisku – tylko sklepy i QR #}
+    <section id="pobierz" class="cta-banner cta-banner--photo">
         <div class="container">
+            <img class="cta-banner__photo" src="{% asset "assets/photos/cta-pricing.webp" %}" alt="" width="640" height="800" loading="lazy" decoding="async">
             <h2>{% t "pricing.pobierz.h2" %}</h2>
-            <p>{% t "pricing.pobierz.p" %}</p>
-            <span class="btn btn-lg btn-on-red">{% t "pricing.pobierz.try_free" %}</span>
+            <p>{% t "pricing.pobierz.client" %}</p>
+            <p>{% t "pricing.pobierz.trainer" %}</p>
             <div class="hero__cta-row">
                 {% include "partials/store-row.njk" %}
             </div>

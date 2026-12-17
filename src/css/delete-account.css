@@ -9,6 +9,15 @@
     margin-bottom: 40px;
 }
 
+#dane .feature-card .step-list li {
+    font-size: var(--fs-card-body);
+}
+
+.delete-account-note {
+    margin-top: 24px;
+    max-width: 80ch;
+}
+
 #dane .feature-grid {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;

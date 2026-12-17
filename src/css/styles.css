@@ -42,7 +42,8 @@
     --color-logo-red: #C82127;
     --color-graphite: #2E3133;
     --color-graphite-2: #3A3E41;
-    --texture-graphite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='238' viewBox='0 0 240 238'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='3'%3E%3Cpath d='M-20 -16C40 -25 80 -1 140 -13S220 -23 260 -16'/%3E%3Cpath d='M-20 -2C40 -11 80 13 140 1S220 -9 260 -2'/%3E%3Cpath d='M-20 12C40 3 80 27 140 15S220 5 260 12'/%3E%3Cpath d='M-20 26C40 17 80 41 140 29S220 19 260 26'/%3E%3Cpath d='M-20 40C40 31 80 55 140 43S220 33 260 40'/%3E%3Cpath d='M-20 54C40 45 80 69 140 57S220 47 260 54'/%3E%3Cpath d='M-20 68C40 59 80 83 140 71S220 61 260 68'/%3E%3Cpath d='M-20 82C40 73 80 97 140 85S220 75 260 82'/%3E%3Cpath d='M-20 96C40 87 80 111 140 99S220 89 260 96'/%3E%3Cpath d='M-20 110C40 101 80 125 140 113S220 103 260 110'/%3E%3Cpath d='M-20 124C40 115 80 139 140 127S220 117 260 124'/%3E%3Cpath d='M-20 138C40 129 80 153 140 141S220 131 260 138'/%3E%3Cpath d='M-20 152C40 143 80 167 140 155S220 145 260 152'/%3E%3Cpath d='M-20 166C40 157 80 181 140 169S220 159 260 166'/%3E%3Cpath d='M-20 180C40 171 80 195 140 183S220 173 260 180'/%3E%3Cpath d='M-20 194C40 185 80 209 140 197S220 187 260 194'/%3E%3Cpath d='M-20 208C40 199 80 223 140 211S220 201 260 208'/%3E%3Cpath d='M-20 222C40 213 80 237 140 225S220 215 260 222'/%3E%3Cpath d='M-20 236C40 227 80 251 140 239S220 229 260 236'/%3E%3Cpath d='M-20 250C40 241 80 265 140 253S220 243 260 250'/%3E%3C/g%3E%3C/svg%3E");
+    /* faktura z pasków litery „E” w logo — wektor z materiałów klienta (docs/paski-logo-2026-12-16), uwaga #9 */
+    --texture-graphite: url("../assets/texture-redi.svg");
 }
 
 *, *::before, *::after {
@@ -494,12 +495,11 @@ summary::-webkit-details-marker {
     background: var(--color-graphite);
 }
 
-/* Faktura jak w literze „E” logo — falujące linie, lekko po skosie (uwaga #9) */
+/* Faktura z pasków litery „E” w logo (uwaga #9, poprawka klienta z 15.12) */
 .hero__pattern {
     position: absolute;
-    inset: -40%;
+    inset: 0;
     background: var(--texture-graphite) 0 0 / 240px auto;
-    transform: rotate(-24deg);
     pointer-events: none;
 }
 
@@ -1648,4 +1648,113 @@ summary::-webkit-details-marker {
 .notfound-main p {
     font: 400 italic 16px/1.6 var(--font-sans);
     color: var(--color-gray);
+}
+
+/* ===== Zdjęcia sportowe od klienta (uwaga #61, materiały z 15.12) ===== */
+
+/* hero: dwa telefony — z tyłu mniejszy, obrócony (strona główna) */
+.hero__media--duo {
+    position: relative;
+    justify-content: flex-end;
+}
+
+.hero__media--duo .phone--back {
+    position: absolute;
+    left: 0;
+    top: 14%;
+    width: 58%;
+    max-width: 250px;
+    transform: rotate(-7deg);
+    opacity: .96;
+}
+
+.hero__media--duo > .phone:not(.phone--back) {
+    position: relative;
+    margin-right: 4%;
+}
+
+@media (max-width: 640px) {
+    .hero__media--duo .phone--back {
+        width: 54%;
+        top: 10%;
+    }
+
+    .hero__media--duo > .phone:not(.phone--back) {
+        max-width: 215px;
+        margin-right: 0;
+    }
+}
+
+/* kafelki ze zdjęciem u góry (home #gdzie) */
+.feature-card--photo {
+    overflow: hidden;
+}
+
+.feature-card__photo {
+    display: block;
+    width: calc(100% + 48px);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    margin: -24px -24px 8px;
+}
+
+/* końcowe sekcje pobrania: sportowy akcent obok tekstu */
+.cta-banner--photo .container {
+    position: relative;
+    justify-content: center;
+    min-height: 380px;
+    padding-right: 330px;
+}
+
+.cta-banner__photo {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    width: 270px;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 6px solid rgba(255, 255, 255, .92);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .3);
+    transform: translateY(-50%) rotate(3deg);
+}
+
+@media (max-width: 900px) {
+    .cta-banner--photo .container {
+        min-height: 0;
+        padding-right: 0;
+    }
+
+    .cta-banner__photo {
+        position: static;
+        order: 99;
+        align-self: center;
+        width: min(62%, 240px);
+        margin-top: 12px;
+        transform: rotate(3deg);
+    }
+}
+
+/* Formularz kontaktowy — komunikat o błędzie wysyłki i informacja o reCAPTCHA (L1) */
+.form-status {
+    font: 600 14px/1.5 var(--font-sans);
+    color: var(--color-logo-red);
+    background: #fdf1f1;
+    border: 1px solid rgba(200, 33, 39, .25);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.form-note {
+    font: 400 12px/1.5 var(--font-sans);
+    color: var(--color-gray);
+}
+
+.form-note a {
+    color: inherit;
+    text-decoration: underline;
 }

@@ -106,5 +106,10 @@
     "subscriptionMonthly": 49,
     "onlineFeePercent": 2,
     "onlineFeeFixed": 0.49
+  },
+  "contactForm": {
+    "endpoint": "",
+    "recaptchaSiteKey": "",
+    "_info": "Wysyłka formularza kontaktowego przez API aplikacji: endpoint = pełny adres POST /api/form/contact (np. https://api.example.pl/api/form/contact), recaptchaSiteKey = klucz witryny reCAPTCHA v3 (ten sam projekt co RECAPTCHA_SECRET_KEY w backendzie). Puste = formularz nie wysyła i podaje adres e-mail."
   }
 }
